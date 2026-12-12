@@ -201,9 +201,10 @@
 
           <nav class="site-nav hidden md:flex items-center gap-3 text-sm font-medium text-zinc-700">
             <a href="#work" class="site-nav__link hover:text-zinc-900 transition">Home</a>
-            <a href="#about" class="site-nav__link hover:text-zinc-900 transition">About</a>
             <a href="#projects" class="site-nav__link hover:text-zinc-900 transition">Work</a>
+            <a href="#about" class="site-nav__link hover:text-zinc-900 transition">About</a>
             <a href="#skills" class="site-nav__link hover:text-zinc-900 transition">Skills</a>
+            <a href="/services" class="site-nav__link hover:text-zinc-900 transition">Services</a>
             <a href="#contact" class="site-nav__link hover:text-zinc-900 transition">Contact</a>
           </nav>
         </div>
@@ -232,9 +233,10 @@
       <div id="mobileMenu" class="site-mobile-menu hidden border-t border-zinc-200 pb-4" aria-hidden="true">
         <nav class="site-mobile-menu__nav flex flex-col gap-3 pt-4 text-sm font-medium text-zinc-700">
           <a href="#work" class="site-mobile-menu__link hover:text-zinc-900 transition">Home</a>
-          <a href="#about" class="site-mobile-menu__link hover:text-zinc-900 transition">About</a>
           <a href="#projects" class="site-mobile-menu__link hover:text-zinc-900 transition">Work</a>
+          <a href="#about" class="site-mobile-menu__link hover:text-zinc-900 transition">About</a>
           <a href="#skills" class="site-mobile-menu__link hover:text-zinc-900 transition">Skills</a>
+          <a href="/services" class="site-mobile-menu__link hover:text-zinc-900 transition">Services</a>
           <a href="#contact" class="site-mobile-menu__link hover:text-zinc-900 transition">Contact</a>
           <a href="#contact"
             class="site-nav__cta site-nav__cta--mobile inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-medium tracking-tight text-zinc-900 hover:bg-zinc-50 transition w-max">
@@ -246,7 +248,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="home-page-sections">
     <!-- Hero -->
     <section id="work" class="relative overflow-visible">
       <div class="hero-mesh" aria-hidden="true">
@@ -261,7 +263,7 @@
         <div class="hero-heading">
           <h1 class="hero-display font-semibold tracking-tight uppercase">
             <span class="hero-display__line hero-display__line--primary">WEB ADMINISTRATOR</span>
-            <span class="hero-display__line hero-display__line--secondary">CONTENT EDITOR &bull; CMS &amp; E-COMMERCE SUPPORT</span>
+            <span class="hero-display__line hero-display__line--secondary">WEBSITE OPERATIONS &bull; CMS CONTENT &bull; E-COMMERCE SUPPORT</span>
           </h1>
         </div>
 
@@ -270,11 +272,12 @@
             <div class="hero-card__column hero-card__column--copy">
               <p class="hero-card__eyebrow">WEB SOLUTIONS BUILT FOR BUSINESS</p>
               <p class="hero-card__title">
-                I build, manage, and improve websites, online stores, and digital content to help businesses maintain a
-                professional and effective online presence.
+                I build and maintain customer-facing websites&mdash;from responsive pages and content updates to e-commerce
+                support, tracking, and troubleshooting.
               </p>
               <div class="hero-card__actions">
-                <a href="#projects" class="hero-button hero-button--primary">VIEW MY WORK</a>
+                <a href="#projects" class="hero-button hero-button--primary">VIEW CLIENT WORK</a>
+                <a href="/services" class="hero-button hero-button--secondary">EXPLORE SERVICES</a>
               </div>
             </div>
 
@@ -300,9 +303,9 @@
       <div class="w-full px-4 sm:px-6">
         <div class="skills-heading mx-auto max-w-7xl flex items-end justify-between">
           <div class="section-header">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">Core Skills</h2>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">Tools I use to support websites</h2>
             <div class="accent-line" aria-hidden="true"></div>
-            <p class="section-sub">Websites &bull; E-commerce &bull; Content</p>
+            <p class="section-sub">Websites &bull; E-commerce &bull; Content &bull; Measurement</p>
           </div>
           <button id="workflowTrigger" class="workflow-trigger" type="button" aria-haspopup="dialog"
             aria-controls="workflowModal">
@@ -439,54 +442,40 @@
     <!-- About -->
     <section id="about" class="about-section py-16 sm:py-24">
       <div class="mx-auto max-w-7xl px-6">
-        <div class="section-heading-shell project-heading-shell flex w-full items-center">
-          <div class="section-header">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">About</h2>
-            <div class="accent-line" aria-hidden="true"></div>
-          </div>
-        </div>
-
         <div class="about-panels grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div class="about-copy lg:col-span-6">
-            <div class="about-copy__body career-story" aria-label="Career story">
-              <section class="career-story__stage">
-                <span class="career-story__label">Past</span>
-                <p class="text-zinc-600">My background in professional kitchens taught me how to stay organized, work as part of a team, and solve problems under pressure.</p>
-              </section>
-              <section class="career-story__stage career-story__stage--present">
-                <span class="career-story__label">Present</span>
-                <p class="text-zinc-600">Today I build and maintain responsive websites for real clients, handling content updates, ongoing improvements, and troubleshooting.</p>
-              </section>
-              <section class="career-story__stage">
-                <span class="career-story__label">Future</span>
-                <p class="text-zinc-600">I&apos;m growing toward a full-time career in web administration, content management, CMS operations, e-commerce, and analytics.</p>
-              </section>
+            <div class="about-copy__body">
+              <p class="about-copy__eyebrow">About</p>
+              <h2>Practical website support for real businesses.</h2>
+              <p>I build and maintain websites that help businesses present their work clearly and give customers an easy next step.</p>
+              <p>My work includes responsive website updates, CMS content management, e-commerce support, analytics setup, and troubleshooting.</p>
+              <p>Before moving into web work, I worked in professional kitchens&mdash;an environment that taught me organization, accuracy, communication, and how to solve problems under pressure.</p>
             </div>
 
             <div class="about-copy__actions flex flex-wrap items-center gap-3">
               <a href="#projects"
                 class="section-cta section-cta--solid inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-white text-sm font-medium tracking-tight hover:bg-black transition">
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                <span>See Projects</span>
+                <span>View Client Work</span>
               </a>
-              <a href="mailto:tomdigital.dev@gmail.com?subject=Portfolio%20Inquiry"
+              <a href="#contact"
                 class="section-cta section-cta--light inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium tracking-tight text-zinc-900 hover:bg-zinc-50 transition">
                 <i data-lucide="send" class="h-4 w-4"></i>
-                <span>Email Me</span>
+                <span>Contact Me</span>
               </a>
             </div>
           </div>
           <div class="about-media lg:col-span-6">
             <figure class="workflow" aria-labelledby="workflow-title">
-              <figcaption id="workflow-title">From website to connected business systems</figcaption>
+              <figcaption id="workflow-title">How I support a website after launch</figcaption>
               <ol class="workflow__steps">
-                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="code-2" aria-hidden="true"></i></span><div><h3>Website Development</h3><p>Build a fast, responsive experience for your customers.</p><span class="workflow__detail">Build</span></div></li>
-                <li class="workflow__connector" aria-hidden="true"><span>Make it manageable</span></li>
-                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="shopping-bag" aria-hidden="true"></i></span><div><h3>CMS &amp; E-commerce</h3><p>Manage content, products, services, and customer journeys.</p><span class="workflow__detail">Manage</span></div></li>
-                <li class="workflow__connector" aria-hidden="true"><span>See what&apos;s working</span></li>
-                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span><div><h3>Analytics</h3><p>Track visits, inquiries, engagement, and conversions.</p><span class="workflow__detail">Measure</span></div></li>
-                <li class="workflow__connector" aria-hidden="true"><span>Turn actions into workflows</span></li>
-                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="workflow" aria-hidden="true"></i></span><div><h3>Automation</h3><p>Connect forms, email, and follow-up so fewer opportunities get missed.</p><span class="workflow__detail">Automate</span></div></li>
+                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="code-2" aria-hidden="true"></i></span><div><h3>Build the experience</h3><p>Create clear, responsive pages that work across devices.</p></div></li>
+                <li class="workflow__connector" aria-hidden="true"><span>Keep it useful</span></li>
+                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="file-pen-line" aria-hidden="true"></i></span><div><h3>Keep content current</h3><p>Update services, products, galleries, menus, and business details.</p></div></li>
+                <li class="workflow__connector" aria-hidden="true"><span>Measure activity</span></li>
+                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span><div><h3>See what is working</h3><p>Set up tracking for visits, inquiries, and meaningful actions.</p></div></li>
+                <li class="workflow__connector" aria-hidden="true"><span>Make it better</span></li>
+                <li class="workflow__step"><span class="workflow__icon"><i data-lucide="wrench" aria-hidden="true"></i></span><div><h3>Improve the workflow</h3><p>Troubleshoot issues and connect practical follow-up when needed.</p></div></li>
               </ol>
             </figure>
           </div>
@@ -499,7 +488,7 @@
       <div class="mx-auto max-w-7xl px-6">
         <div class="section-heading-shell project-heading-shell flex w-full items-center">
           <div class="section-header">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">Featured Projects</h2>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">Featured Client Work</h2>
             <div class="accent-line" aria-hidden="true"></div>
           </div>
           <div data-project-filters hidden aria-hidden="true"
@@ -655,6 +644,27 @@
       </div>
     </section>
 
+    <!-- Client Testimonial -->
+    <section id="feedback" class="testimonial-section" aria-labelledby="testimonial-title">
+      <div class="mx-auto max-w-7xl px-6">
+        <figure class="testimonial-card">
+          <div class="testimonial-card__intro">
+            <p class="testimonial-card__eyebrow">Client feedback</p>
+            <h2 id="testimonial-title">Built for real creative work.</h2>
+          </div>
+
+          <blockquote class="testimonial-card__quote">
+            <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+            <p>The website Tom created gave my work a more professional look and helped me reach one of my goals: the opportunity to cover college basketball at UCLA. If you need that extra push, reach out to Tom&mdash;share your vision, and he will help bring it together.</p>
+            <figcaption>
+              <span class="testimonial-card__avatar" aria-hidden="true">EF</span>
+              <span><strong>Erben Fermon</strong><small>Founder, SwerbzShotz</small></span>
+            </figcaption>
+          </blockquote>
+        </figure>
+      </div>
+    </section>
+
 
     <!-- Footer / Contact -->
     <footer id="contact" class="border-t border-zinc-200 bg-zinc-50">
@@ -703,13 +713,14 @@
               <li><a href="#projects" class="hover:text-zinc-900">Work</a></li>
               <li><a href="#about" class="hover:text-zinc-900">About</a></li>
               <li><a href="#skills" class="hover:text-zinc-900">Skills</a></li>
-              <li><a href="services/" class="hover:text-zinc-900">Services</a></li>
+              <li><a href="/services" class="hover:text-zinc-900">Services</a></li>
             </ul>
           </div>
 
           <div class="col-span-2 border-t border-zinc-200 pt-6 md:col-span-1 md:border-t-0 md:pt-0">
             <h4 class="text-base font-semibold tracking-tight">Get in touch</h4>
-            <p class="mt-4 text-sm text-zinc-600">Open to web administration, content, CMS, and e-commerce support opportunities.</p>
+            <p class="mt-4 text-sm text-zinc-600">Open to web administration, content, CMS, e-commerce, and website-support opportunities.</p>
+            <p class="footer-services-link text-sm text-zinc-600">Need website help for your business? <a href="/services">Explore Tom Digital Services <span aria-hidden="true">&rarr;</span></a></p>
             <a href="mailto:tomdigital.dev@gmail.com?subject=Portfolio%20Inquiry"
               id="footerEmailCta"
               class="section-cta section-cta--solid mt-4 inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-white text-sm font-medium tracking-tight hover:bg-black transition">
@@ -725,6 +736,17 @@
       </div>
     </footer>
   </main>
+
+  <script>
+    // Keep the rendered document order aligned with the homepage's proof-first visual order.
+    (() => {
+      const homepage = document.querySelector('.home-page-sections');
+      ['work', 'projects', 'feedback', 'about', 'skills', 'contact'].forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (homepage && section) homepage.appendChild(section);
+      });
+    })();
+  </script>
 
   <!-- Website Administration Workflow Modal -->
   <div id="workflowModal" class="workflow-modal" aria-hidden="true" hidden>
@@ -1051,7 +1073,7 @@
     const SHOW_UNFINISHED_PROJECTS = false;
     const projectImage = 'img/swerbzshotz-full.webp';
     const projectTitle = 'SwerbzShotz';
-    const projectDescription = 'Built and continue to maintain a responsive photography website designed to showcase the photographer\'s work and make it easier for potential clients to explore services and start the booking process.';
+    const projectDescription = 'Built and continue to maintain a photography portfolio designed to present the work professionally and give potential clients a clear starting point for bookings and inquiries.';
     const projectCategories = [
       'Live Client Project',
       '2025–Present'
@@ -1219,7 +1241,7 @@
       projectDescription,
       projectCategories,
       projectLink,
-      caseStudyLink: 'case-study/swerbzshotz/',
+      caseStudyLink: '/work/swerbzshotz',
       previewDelay: 2600,
       techStack
     });
@@ -1233,10 +1255,10 @@
       projectMobileImageHeight: 5622,
       projectTitle: 'L.A. Piñatas',
       websiteDomain: 'la-pinatas.com',
-      projectDescription: 'Designed, developed, and launched a responsive website for a Los Angeles business specializing in handcrafted piñatas. The site focuses on showcasing the work visually, helping customers understand the ordering process, and making it easier to submit custom requests.',
+      projectDescription: 'Designed and launched a responsive website for a custom-order business. The project makes the work easy to explore, clarifies the ordering process, and gives customers a direct path to request a quote.',
       projectCategories: ['Live Client Project', '2026–Present'],
       projectLink: 'https://la-pinatas.com/',
-      caseStudyLink: 'case-study/la-pinatas/',
+      caseStudyLink: '/work/la-pinatas',
       previewDelay: 600,
       stackLabel: 'Built With',
       techStack: [

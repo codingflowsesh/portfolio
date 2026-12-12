@@ -1,17 +1,12 @@
 (() => {
   const inquiryMount = document.querySelector('[data-inquiry-form]');
   const serviceOptions = [
-    'Website Creation',
-    'Hosting & Maintenance',
-    'Custom Website Quote',
-    'Analytics Foundation',
-    'Conversion Tracking',
-    'SEO Audit & Basic Fixes',
-    'Local SEO Foundation',
-    'AEO/GEO Content Review',
-    'Looker Studio Dashboard',
-    'Visibility Monitoring',
-    'SEO & Content Support'
+    'Website project',
+    'Website updates or maintenance',
+    'Booking or inquiry path',
+    'Analytics or tracking',
+    'Visibility / Google Business Profile',
+    'Not sure yet'
   ];
 
   function escapeHtml(value) {
@@ -45,41 +40,53 @@
             <input id="inquiryBusiness" name="business" type="text" autocomplete="organization" placeholder="Your business" required>
           </div>
           <div class="inquiry-field">
-            <label for="inquiryWebsite">Website URL</label>
-            <input id="inquiryWebsite" name="website" type="text" inputmode="url" placeholder="https://example.com or Not yet launched" required>
+            <label for="inquiryWebsite">Website or social link</label>
+            <input id="inquiryWebsite" name="website" type="text" inputmode="url" placeholder="https://example.com or your social profile">
           </div>
         </div>
         <div class="inquiry-field">
-          <label for="inquiryService">Selected service</label>
+          <label for="inquiryService">What do you need help with?</label>
           <select id="inquiryService" name="service" required>
-            <option value="">Choose a service</option>
+            <option value="">Choose the closest option</option>
             ${serviceOptions.map((service) => `<option value="${escapeHtml(service)}">${escapeHtml(service)}</option>`).join('')}
           </select>
         </div>
         <div class="inquiry-field">
-          <label for="inquiryDetails">Project details</label>
-          <textarea id="inquiryDetails" name="details" placeholder="Tell me what you need, what is already in place, and your preferred timeline." required></textarea>
+          <label for="inquiryCustomerAction">What should customers be able to do on the website?</label>
+          <textarea id="inquiryCustomerAction" name="customerAction" placeholder="For example: request a quote, view services, place an order, inquire, or book." required></textarea>
+        </div>
+        <div class="inquiry-form__row">
+          <div class="inquiry-field">
+            <label for="inquiryTimeline">Preferred timeline</label>
+            <select id="inquiryTimeline" name="timeline" required>
+              <option value="">Choose a timeline</option>
+              <option value="As soon as practical">As soon as practical</option>
+              <option value="Within 1–2 months">Within 1–2 months</option>
+              <option value="Within 3–4 months">Within 3–4 months</option>
+              <option value="Flexible / not sure">Flexible / not sure</option>
+            </select>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiryBudget">Estimated budget range</label>
+            <select id="inquiryBudget" name="budget" required>
+              <option value="">Choose a range</option>
+              <option value="Under $500">Under $500</option>
+              <option value="$500–$999">$500–$999</option>
+              <option value="$1,000–$2,499">$1,000–$2,499</option>
+              <option value="$2,500+">$2,500+</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
         </div>
         <div class="inquiry-field">
-          <label for="inquiryBudget">Optional budget <span>(helps with recommendations)</span></label>
-          <select id="inquiryBudget" name="budget">
-            <option value="">Prefer not to say</option>
-            <option value="Under $250">Under $250</option>
-            <option value="$250–$499">$250–$499</option>
-            <option value="$500–$999">$500–$999</option>
-            <option value="$1,000+">$1,000+</option>
-            <option value="Not sure">Not sure</option>
-          </select>
+          <label for="inquiryDetails">Project details</label>
+          <textarea id="inquiryDetails" name="details" placeholder="Tell me what is already in place, what is not working, and anything else I should know." required></textarea>
         </div>
-        <label class="inquiry-consent" for="inquiryConsent">
-          <input id="inquiryConsent" name="consent" type="checkbox" required>
-          <span>I understand this form prepares an email in my mail app. Nothing is sent until I review and send that email.</span>
-        </label>
-        <p class="inquiry-form__note">No form service is connected yet. This workflow opens a draft addressed to tomdigital.dev@gmail.com.</p>
         <button class="service-button service-button--primary inquiry-form__submit" type="submit">
           <i data-lucide="mail-plus" aria-hidden="true"></i>
-          <span>Prepare Email Inquiry</span>
+          <span>Prepare Project Inquiry</span>
         </button>
+        <p class="inquiry-form__note">This form opens a prepared email inquiry with your details. I&apos;ll review the information before confirming availability, scope, and pricing.</p>
         <p class="inquiry-form__status" id="inquiryStatus" role="status" aria-live="polite"></p>
       </form>
     `;
@@ -119,8 +126,12 @@
         `Email: ${formData.get('email')}`,
         `Business: ${formData.get('business')}`,
         `Website: ${formData.get('website')}`,
-        `Service: ${formData.get('service')}`,
-        `Budget: ${formData.get('budget') || 'Not provided'}`,
+        `Help needed: ${formData.get('service')}`,
+        `Preferred timeline: ${formData.get('timeline')}`,
+        `Estimated budget: ${formData.get('budget')}`,
+        '',
+        'What customers should be able to do:',
+        formData.get('customerAction'),
         '',
         'Project details:',
         formData.get('details')
