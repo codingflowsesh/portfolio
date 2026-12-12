@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Website Creation &amp; Maintenance | Tom Digital</title>
-  <meta name="description" content="Small business website creation from $400 and eligible hosting and maintenance for $50 per month, with clear scope, ownership, and transfer terms.">
+  <meta name="description" content="Clear, responsive website creation and ongoing care for small businesses, with project scope and pricing confirmed after review.">
   <meta name="author" content="Tom Hernandez">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f8fbfc">
@@ -43,33 +43,14 @@
     "@type": "Service",
     "name": "Website Creation & Maintenance",
     "url": "https://tomdigital.dev/services/websites/",
-    "description": "Custom-coded small business website creation and eligible monthly hosting and maintenance.",
+    "description": "Clear, responsive website creation and ongoing care for eligible small business websites.",
     "provider": {
       "@type": "Person",
       "name": "Tom Hernandez",
       "url": "https://tomdigital.dev/"
     },
     "areaServed": "United States",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Website services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "name": "Website Creation",
-          "price": "400",
-          "priceCurrency": "USD",
-          "description": "Starting price for a straightforward custom-coded small business website of up to three pages."
-        },
-        {
-          "@type": "Offer",
-          "name": "Hosting & Maintenance",
-          "price": "50",
-          "priceCurrency": "USD",
-          "description": "Monthly hosting and routine maintenance for eligible small business websites."
-        }
-      ]
-    }
+    "serviceType": ["Website Creation", "Website Care"]
   }
   </script>
 </head>
@@ -81,19 +62,17 @@
     <div class="site-header__inner mx-auto px-6">
       <div class="site-header__bar flex items-center justify-between py-4">
         <div class="flex items-center gap-8">
-          <a href="../" class="site-brand inline-flex items-center gap-2" aria-label="Tom Digital services home">
+          <a href="/" class="site-brand inline-flex items-center gap-2" aria-label="Tom Digital portfolio home">
             <span class="site-brand__mark inline-flex items-center justify-center"><img src="../../img/tom-digital-logo-transparent.png" alt="" class="site-brand__logo" aria-hidden="true"></span>
           </a>
           <nav class="site-nav hidden md:flex items-center gap-3 text-sm font-medium text-zinc-700" aria-label="Primary navigation">
-            <a href="../" class="site-nav__link">Overview</a>
-            <a href="./" class="site-nav__link is-active" aria-current="page">Websites</a>
-            <a href="../analytics-seo/" class="site-nav__link">Analytics &amp; SEO</a>
-            <a href="../../" class="site-nav__link">Portfolio</a>
+            <a href="/" class="site-nav__link">Portfolio</a>
+            <a href="/services" class="site-nav__link">Services</a>
+            <a href="/services/websites" class="site-nav__link is-active" aria-current="page">Website Services</a>
           </nav>
         </div>
         <div class="site-header__actions hidden md:flex items-center gap-4">
-          <a href="mailto:tomdigital.dev@gmail.com" class="site-nav__email text-xs font-medium tracking-tight">TOMDIGITAL.DEV@GMAIL.COM</a>
-          <a href="#inquiry" class="site-nav__cta inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium tracking-tight"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i><span>Start a Project</span></a>
+          <a href="#project-inquiry" class="site-nav__cta inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium tracking-tight"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i><span>Start a Project</span></a>
         </div>
         <div class="md:hidden flex items-center gap-2">
           <button id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" class="site-nav__menu inline-flex h-11 w-11 items-center justify-center rounded-md border"><i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i></button>
@@ -101,11 +80,10 @@
       </div>
       <div id="mobileMenu" class="site-mobile-menu hidden border-t pb-4" aria-hidden="true">
         <nav class="site-mobile-menu__nav flex flex-col gap-3 pt-4 text-sm font-medium text-zinc-700" aria-label="Mobile navigation">
-          <a href="../" class="site-mobile-menu__link">Services Overview</a>
-          <a href="./" class="site-mobile-menu__link is-active" aria-current="page">Website Services</a>
-          <a href="../analytics-seo/" class="site-mobile-menu__link">Analytics &amp; SEO</a>
-          <a href="../../" class="site-mobile-menu__link">Main Portfolio</a>
-          <a href="#inquiry" class="site-nav__cta site-nav__cta--mobile inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium w-max"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i><span>Start a Project</span></a>
+          <a href="/" class="site-mobile-menu__link">Portfolio</a>
+          <a href="/services" class="site-mobile-menu__link">Services</a>
+          <a href="/services/websites" class="site-mobile-menu__link is-active" aria-current="page">Website Services</a>
+          <a href="#project-inquiry" class="site-nav__cta site-nav__cta--mobile inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium w-max"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i><span>Start a Project</span></a>
         </nav>
       </div>
     </div>
@@ -115,17 +93,17 @@
     <section class="service-hero">
       <div class="service-shell">
         <ol class="service-breadcrumbs" aria-label="Breadcrumb">
-          <li><a href="../../">Home</a></li><li aria-hidden="true">/</li>
-          <li><a href="../">Services</a></li><li aria-hidden="true">/</li>
+          <li><a href="/">Home</a></li><li aria-hidden="true">/</li>
+          <li><a href="/services">Services</a></li><li aria-hidden="true">/</li>
           <li aria-current="page">Websites</li>
         </ol>
         <div class="service-hero__panel">
           <p class="service-eyebrow">Website Creation &amp; Maintenance</p>
           <h1>Business Websites, Built and Maintained</h1>
-          <p class="service-hero__lead">Straightforward website packages for small businesses that need a professional, responsive presence and practical help keeping it current.</p>
+          <p class="service-hero__lead">Clear, responsive websites that help customers understand what you offer and take the next step&mdash;whether that is requesting a quote, booking, contacting you, or exploring your work.</p>
           <div class="service-hero__actions">
-            <a class="service-button service-button--primary" href="#website-options">View Website Options</a>
-            <a class="service-button" href="#inquiry" data-service-choice="Website Creation">Request a Quote</a>
+            <a class="service-button service-button--primary" href="#website-options">Explore Website Options</a>
+            <a class="service-button" href="#project-inquiry" data-service-choice="Website project">Start a Project</a>
           </div>
         </div>
       </div>
@@ -135,48 +113,48 @@
       <div class="service-shell">
         <div class="service-section__heading">
           <p class="service-eyebrow">Clear Starting Scope</p>
-          <h2 id="website-options-title">Build once, then keep it supported</h2>
-          <p>Final pricing is confirmed after the project scope, content readiness, and technical requirements are reviewed.</p>
+          <h2 id="website-options-title">Build once, then keep it supported.</h2>
+          <p>Every project is reviewed for scope, content readiness, and technical needs before timing and final pricing are confirmed.</p>
         </div>
 
         <div class="offer-grid">
           <article class="offer-card">
             <span class="offer-card__icon"><i data-lucide="layout-template" aria-hidden="true"></i></span>
             <h2>Website Creation</h2>
-            <p class="offer-card__price">$400 one-time</p>
-            <p>For a straightforward custom-coded small business website using finalized content and assets supplied by the client.</p>
+            <p class="offer-card__label">Custom Project Scope</p>
+            <p>A clear, responsive website built around the agreed pages, content, and customer action.</p>
             <ul class="offer-card__scope">
-              <li>Up to 3 pages</li>
-              <li>Responsive design</li>
+              <li>Up to a defined number of agreed pages</li>
+              <li>Responsive mobile design</li>
               <li>Contact form or inquiry links</li>
-              <li>Basic on-page SEO</li>
+              <li>Basic on-page SEO setup</li>
               <li>Social links</li>
               <li>SSL configuration</li>
               <li>One revision round</li>
-              <li>Website launch</li>
+              <li>Website launch support</li>
             </ul>
-            <div class="service-actions"><a class="service-button service-button--primary" href="#inquiry" data-service-choice="Website Creation">Choose Website Creation</a></div>
+            <div class="service-actions"><a class="service-button service-button--primary" href="#project-inquiry" data-service-choice="Website project">Start a Website Project</a></div>
           </article>
 
           <article class="offer-card">
             <span class="offer-card__icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
-            <h2>Hosting &amp; Maintenance</h2>
-            <p class="offer-card__price">$50/month</p>
-            <p>Ongoing support for eligible small business websites that fit the hosting environment and maintenance scope.</p>
+            <h2>Website Care</h2>
+            <p class="offer-card__label">Ongoing Support for Eligible Websites</p>
+            <p>Routine website updates and minor support for eligible small-business websites after launch.</p>
             <ul class="offer-card__scope">
-              <li>Hosting for eligible small business websites</li>
-              <li>SSL</li>
-              <li>Basic website and uptime checks</li>
+              <li>Hosting for eligible small-business websites</li>
+              <li>SSL and basic uptime checks</li>
               <li>Minor troubleshooting</li>
-              <li>Text and image changes</li>
-              <li>Small design tweaks</li>
-              <li>Up to 30 minutes of updates monthly</li>
+              <li>Text and image updates</li>
+              <li>Small design adjustments</li>
+              <li>Service, product, gallery, or page updates</li>
+              <li>Defined monthly update time</li>
             </ul>
-            <div class="service-actions"><a class="service-button service-button--primary" href="#inquiry" data-service-choice="Hosting & Maintenance">Choose Maintenance</a></div>
+            <div class="service-actions"><a class="service-button service-button--primary" href="#project-inquiry" data-service-choice="Website updates or maintenance">Ask About Website Care</a></div>
           </article>
         </div>
 
-        <p class="service-note"><strong>Need more?</strong> Larger websites, WordPress builds, Shopify storefronts, additional pages, and more complex functionality are quoted separately after a scope review.</p>
+        <p class="service-note"><strong>Need more?</strong> WordPress builds, Shopify storefronts, e-commerce features, major new pages, larger redesigns, and custom functionality are scoped separately after a project review.</p>
       </div>
     </section>
 
@@ -184,32 +162,50 @@
       <div class="service-shell">
         <div class="service-section__heading">
           <p class="service-eyebrow">Service Boundaries</p>
-          <h2 id="boundaries-title">What the monthly plan does not include</h2>
-          <p>Major redesigns, new pages, domain registration or renewal, paid plugins, and external subscriptions are outside the $50 monthly plan and require separate approval and pricing.</p>
+          <h2 id="boundaries-title">What Website Care does not include</h2>
+          <p>Website Care is for routine eligible website updates and minor support. Larger work is scoped separately so expectations stay clear.</p>
         </div>
         <div class="terms-grid">
           <article class="terms-card">
             <h3>Website ownership</h3>
-            <p>After the final project invoice is paid, the client owns their approved content and the custom website files produced for the project. Third-party tools, fonts, plugins, and platforms remain subject to their own licenses and terms.</p>
+            <p>After the final project invoice is paid, the client owns their approved website content and project-specific assets. Third-party tools, fonts, plugins, and platforms remain subject to their own licenses and terms.</p>
           </article>
           <article class="terms-card">
-            <h3>Domains and accounts</h3>
-            <p>The client should register and retain ownership of their domain and business accounts. Domain fees, paid plugins, platform fees, and external subscriptions are paid directly by the client unless a written quote says otherwise.</p>
+            <h3>Separate project work</h3>
+            <p>New pages, major redesigns, SEO work, email campaigns, automations, paid plugins, e-commerce features, external subscriptions, and advanced troubleshooting require separate approval and pricing.</p>
           </article>
           <article class="terms-card">
-            <h3>Cancellation and transfer</h3>
-            <p>Monthly maintenance may be canceled before the next billing cycle. Service continues through the paid period. If the account is current, website files will be provided and reasonable transfer coordination is included; third-party migration work may require a separate quote.</p>
+            <h3>Domains and cancellation</h3>
+            <p>The client should retain ownership of their domain and primary business accounts. Website Care can be canceled before the next billing cycle. Migration or transfer support may require a separate quote.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="service-section" id="inquiry" aria-labelledby="inquiry-title">
+    <section class="service-section" aria-labelledby="visibility-title">
+      <div class="service-shell">
+        <div class="service-section__heading">
+          <p class="service-eyebrow">Optional Add-ons</p>
+          <h2 id="visibility-title">Add visibility tools when they fit the project.</h2>
+          <p>After a website is live, some businesses benefit from a clearer view of what customers do next. These items can be added as a separate project when useful.</p>
+        </div>
+        <div class="technology-panel">
+          <div class="technology-grid" role="list">
+            <span class="technology-chip" role="listitem"><i data-lucide="chart-column" aria-hidden="true"></i>Basic Google Analytics setup</span>
+            <span class="technology-chip" role="listitem"><i data-lucide="search" aria-hidden="true"></i>Google Search Console connection</span>
+            <span class="technology-chip" role="listitem"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i>Contact, quote, booking, or phone-click tracking</span>
+            <span class="technology-chip" role="listitem"><i data-lucide="map-pinned" aria-hidden="true"></i>Google Business Profile review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="project-inquiry" aria-labelledby="inquiry-title">
       <div class="service-shell">
         <div class="inquiry-panel">
           <p class="service-eyebrow">Website Project Inquiry</p>
-          <h2 id="inquiry-title">Start with the right website scope</h2>
-          <p>Share what you need and what content you already have. I&apos;ll review the fit before confirming timing and final pricing.</p>
+          <h2 id="inquiry-title">Start with the right website scope.</h2>
+          <p>Share what you need and what content you already have. I&apos;ll review the fit before confirming availability, timing, scope, and final pricing.</p>
           <div data-inquiry-form><noscript><p>Please email <a href="mailto:tomdigital.dev@gmail.com">tomdigital.dev@gmail.com</a> to start an inquiry.</p></noscript></div>
         </div>
       </div>
@@ -219,7 +215,7 @@
   <footer class="service-footer">
     <div class="service-shell service-footer__inner">
       <div class="service-footer__brand"><img src="../../img/tom-digital-logo-transparent.png" alt="" aria-hidden="true"><span>&copy; <span data-year>2026</span> Tom Digital<br>Websites &bull; E-commerce &bull; Content</span></div>
-      <nav class="service-footer__links" aria-label="Footer navigation"><a href="../../">Portfolio</a><a href="../">All Services</a><a href="../analytics-seo/">Analytics &amp; SEO</a><a href="mailto:tomdigital.dev@gmail.com">Email</a></nav>
+      <nav class="service-footer__links" aria-label="Footer navigation"><a href="/">Portfolio</a><a href="/services">Services</a><a href="/services/websites">Website Services</a><a href="mailto:tomdigital.dev@gmail.com">Email</a><a href="https://www.linkedin.com/in/tom-hernandez-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/tomdigital.dev/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
     </div>
   </footer>
 

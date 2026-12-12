@@ -17,6 +17,12 @@ body.services-page {
   background: linear-gradient(180deg, #f9fbfc 0%, #eff6f8 50%, #f8fbfc 100%);
 }
 
+.services-page *,
+.services-page *::before,
+.services-page *::after {
+  box-sizing: border-box;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
@@ -301,6 +307,16 @@ body.services-page {
   font-size: 0.82rem;
   font-weight: 750;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offer-card__label {
+  margin: 0;
+  color: var(--service-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 
@@ -599,7 +615,8 @@ body.services-page {
 
 @media (max-width: 767px) {
   .service-shell {
-    width: min(100% - 1.5rem, 80rem);
+    width: calc(100% - 1.5rem);
+    max-width: 80rem;
   }
 
   .service-hero {
@@ -607,11 +624,22 @@ body.services-page {
   }
 
   .service-hero__panel {
+    width: 100%;
+    min-width: 0;
     padding: 1.35rem;
   }
 
   .service-hero h1 {
-    font-size: clamp(2.2rem, 12vw, 3.7rem);
+    max-width: 100%;
+    font-size: clamp(2.2rem, 11vw, 3.25rem);
+    overflow-wrap: break-word;
+  }
+
+  .service-hero__lead,
+  .service-section__heading,
+  .inquiry-panel {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .service-directory,
