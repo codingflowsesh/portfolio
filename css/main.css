@@ -4207,10 +4207,6 @@ footer a.inline-flex:not(.section-cta).is-clicked,
 #work .browser-preview__bar > span:nth-child(2) { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
 #work .browser-preview__caption { padding:.6rem;gap:.28rem;display:grid; }
 #work .browser-preview__caption > span { margin-left:0;font-size:.69rem; }
-.hero-professional-links { display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.15rem;margin-top:.1rem; }
-.hero-professional-links a { display:inline-flex;gap:.35rem;align-items:center;color:#245f75;font-size:.9rem;font-weight:650;text-decoration:underline;text-underline-offset:.2em;min-height:44px; }
-.hero-professional-links a:focus-visible { outline:2px solid #286d84;outline-offset:3px;border-radius:4px; }
-.hero-professional-links a svg { width:.9rem;height:.9rem; }
 @media (max-width:767px) {
   #work .hero-shell { padding-block:1.75rem 2.5rem; }
   #work .hero-display__line--primary { font-size:clamp(2rem,9vw,3.3rem); }
