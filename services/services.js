@@ -1,11 +1,21 @@
 (() => {
   const inquiryMount = document.querySelector('[data-inquiry-form]');
+  const formEndpoint = inquiryMount?.dataset.formspreeEndpoint || '';
+  const hasFormEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(formEndpoint);
   const serviceOptions = [
     'Website project',
     'Website updates or maintenance',
     'Booking or inquiry path',
     'Analytics or tracking',
     'Visibility / Google Business Profile',
+    'Analytics Foundation',
+    'Conversion Tracking',
+    'SEO Audit & Basic Fixes',
+    'Local SEO Foundation',
+    'AEO/GEO Content Review',
+    'Looker Studio Dashboard',
+    'Visibility Monitoring',
+    'SEO & Content Support',
     'Not sure yet'
   ];
 
@@ -23,7 +33,9 @@
     if (!inquiryMount) return;
 
     inquiryMount.innerHTML = `
-      <form class="inquiry-form" id="projectInquiryForm">
+      <form class="inquiry-form" id="projectInquiryForm" method="post"${hasFormEndpoint ? ` action="${escapeHtml(formEndpoint)}"` : ''}>
+        <div hidden aria-hidden="true"><label for="inquiryTrap">Leave this blank</label><input id="inquiryTrap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="_subject" value="New Tom Digital project inquiry">
         <div class="inquiry-form__row">
           <div class="inquiry-field">
             <label for="inquiryName">Name</label>
@@ -84,9 +96,9 @@
         </div>
         <button class="service-button service-button--primary inquiry-form__submit" type="submit">
           <i data-lucide="mail-plus" aria-hidden="true"></i>
-          <span>Prepare Project Inquiry</span>
+          <span>Send Project Inquiry</span>
         </button>
-        <p class="inquiry-form__note">This form opens a prepared email inquiry with your details. I&apos;ll review the information before confirming availability, scope, and pricing.</p>
+        <p class="inquiry-form__note">Your inquiry is sent to Tom Digital via Formspree. I&apos;ll review the information before confirming availability, scope, and pricing. You can also <a href="mailto:tomdigital.dev@gmail.com">email me directly</a>.</p>
         <p class="inquiry-form__status" id="inquiryStatus" role="status" aria-live="polite"></p>
       </form>
     `;
@@ -115,30 +127,54 @@
     const status = document.getElementById('inquiryStatus');
     if (!form || !status) return;
 
-    form.addEventListener('submit', (event) => {
+    const submitButton = form.querySelector('button[type="submit"]');
+    const buttonLabel = submitButton?.querySelector('span');
+    let sending = false;
+
+    if (!hasFormEndpoint) {
+      if (submitButton) submitButton.disabled = true;
+      status.textContent = 'Online inquiries are temporarily unavailable. Please email tomdigital.dev@gmail.com.';
+    }
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (sending || !hasFormEndpoint || !form.reportValidity()) return;
+      sending = true;
+      if (submitButton) submitButton.disabled = true;
+      if (buttonLabel) buttonLabel.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = 'Sending your inquiry…';
 
-      const formData = new FormData(form);
-      const subject = `Tom Digital inquiry: ${formData.get('service')}`;
-      const body = [
-        `Name: ${formData.get('name')}`,
-        `Email: ${formData.get('email')}`,
-        `Business: ${formData.get('business')}`,
-        `Website: ${formData.get('website')}`,
-        `Help needed: ${formData.get('service')}`,
-        `Preferred timeline: ${formData.get('timeline')}`,
-        `Estimated budget: ${formData.get('budget')}`,
-        '',
-        'What customers should be able to do:',
-        formData.get('customerAction'),
-        '',
-        'Project details:',
-        formData.get('details')
-      ].join('\n');
-
-      status.textContent = 'Opening an email draft. Review and send it to complete your inquiry.';
-      window.location.href = `mailto:tomdigital.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      try {
+        const formData = new FormData(form);
+        const service = formData.get('service');
+        formData.set('_subject', serviceOptions.includes(service)
+          ? `Tom Digital inquiry: ${service}` : 'Tom Digital project inquiry');
+        // Source path is useful for the inbox; no personal fields enter analytics.
+        formData.set('source_page', window.location.pathname);
+        const response = await fetch(formEndpoint, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+          redirect: 'error'
+        });
+        if (!response.ok) throw new Error(`Formspree request failed: ${response.status}`);
+        const payload = await response.json();
+        if (!payload || payload.ok === false || payload.errors?.length) {
+          throw new Error('Formspree did not confirm the inquiry');
+        }
+        form.reset();
+        status.textContent = 'Thank you! Your inquiry was sent. I will review your details and get back to you.';
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'generate_lead' });
+      } catch {
+        status.textContent = 'We could not confirm delivery. Your details are still here. Please try again or email tomdigital.dev@gmail.com directly using the link above.';
+      } finally {
+        sending = false;
+        if (submitButton) submitButton.disabled = false;
+        if (buttonLabel) buttonLabel.textContent = 'Send Project Inquiry';
+        form.removeAttribute('aria-busy');
+      }
     });
   }
 
