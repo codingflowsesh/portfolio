@@ -98,7 +98,7 @@
           <i data-lucide="mail-plus" aria-hidden="true"></i>
           <span>Send Project Inquiry</span>
         </button>
-        <p class="inquiry-form__note">Your inquiry is sent to Tom Digital via Formspree. I&apos;ll review the information before confirming availability, scope, and pricing. You can also <a href="mailto:tomdigital.dev@gmail.com">email me directly</a>.</p>
+        <p class="inquiry-form__note">Prefer email? <a href="mailto:tomdigital.dev@gmail.com">tomdigital.dev@gmail.com</a></p>
         <p class="inquiry-form__status" id="inquiryStatus" role="status" aria-live="polite"></p>
       </form>
     `;
@@ -164,11 +164,11 @@
           throw new Error('Formspree did not confirm the inquiry');
         }
         form.reset();
-        status.textContent = 'Thank you! Your inquiry was sent. I will review your details and get back to you.';
+        status.textContent = 'Thanks! I’ll be in touch soon.';
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead' });
       } catch {
-        status.textContent = 'We could not confirm delivery. Your details are still here. Please try again or email tomdigital.dev@gmail.com directly using the link above.';
+        status.textContent = 'Your message couldn’t be sent. Please try again or email me directly.';
       } finally {
         sending = false;
         if (submitButton) submitButton.disabled = false;
