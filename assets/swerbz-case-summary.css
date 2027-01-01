@@ -136,3 +136,8 @@
 #exitModal .td-compare-frame .project-browser__domain{grid-column:2;text-align:center}
 #exitModal .td-compare-frame .project-browser__external{justify-self:end}
 #exitModal .td-modal-pair[data-device=mobile] .project-browser__toolbar{display:flex;justify-content:center;height:1.75rem!important;min-height:1.75rem!important;flex-basis:1.75rem}
+
+/* Outcome-led notes, not a row of tool-name badges. */
+#exitModal .td-skill-result{font-size:.77rem!important;color:#2f6b86;font-weight:650;margin-top:.5rem!important;line-height:1.35}
+#exitModal .td-compare-controls{text-align:center;margin:.15rem auto .25rem}
+#exitModal .td-compare-controls .td-compare-play{margin:.3rem auto 0}
