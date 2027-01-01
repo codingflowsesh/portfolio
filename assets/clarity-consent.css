@@ -1,0 +1,18 @@
+#td-privacy-widget{--td-ink:#102b55;--td-accent:#387db5;--td-surface:#f4faff;position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:49;font:14px/1.4 system-ui,sans-serif;color:var(--td-ink)}
+#td-privacy-widget[data-brand=tomdigital]{--td-ink:#17242c;--td-accent:#3d7f95;--td-surface:#f4f9fb}
+#td-privacy-widget *,#td-privacy-widget *:before,#td-privacy-widget *:after{box-sizing:border-box}
+#td-privacy-widget button{font:600 13px/1.2 system-ui,sans-serif;margin:0;cursor:pointer;border:1px solid #9fbacb;border-radius:10px;padding:10px 13px;color:var(--td-ink);background:white;min-height:44px}
+#td-privacy-widget button:focus-visible,#td-privacy-widget a:focus-visible{outline:3px solid var(--td-accent);outline-offset:3px}
+#td-privacy-widget .td-privacy-toggle{border-radius:999px;background:var(--td-surface);box-shadow:0 3px 12px #102b551c;font-size:12px;min-height:36px;padding:8px 12px}
+#td-privacy-widget .td-privacy-panel{position:absolute;bottom:calc(100% + 9px);left:0;width:min(345px,calc(100vw - 24px));background:var(--td-surface);border:1px solid #b0c8db;border-radius:16px;padding:15px;box-shadow:0 12px 34px #102b5537}
+#td-privacy-widget .td-privacy-panel[hidden]{display:none}
+#td-privacy-widget h2{font:700 17px/1.2 system-ui,sans-serif;margin:0 0 7px;color:var(--td-ink);letter-spacing:0}
+#td-privacy-widget p{font:13px/1.45 system-ui,sans-serif;margin:0;color:#42586b;text-align:left}
+#td-privacy-widget a{text-decoration:underline;color:#245f8a;font-weight:600}
+#td-privacy-widget .td-privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#td-privacy-widget .td-privacy-actions button{white-space:normal;min-width:0;background:#fff;border-color:#9fbacb;color:var(--td-ink)}
+#td-privacy-widget .td-privacy-actions button:hover{background:#e5f3ff}
+#td-privacy-widget .td-privacy-actions button:disabled{opacity:.5;cursor:not-allowed}
+#td-privacy-widget .td-privacy-status:not(:empty){margin-top:8px;font-size:12px}
+body:has(.overlay) #td-privacy-widget,body:has(.lightbox) #td-privacy-widget,body.mobile-menu-open #td-privacy-widget{display:none}
+@media(max-width:700px){#td-privacy-widget{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}#td-privacy-widget .td-privacy-toggle{font-size:11px;min-height:38px}}
