@@ -115,3 +115,24 @@
  .td-recruiter-grid.td-accordion-ready .td-skill-body p{margin:.1rem 0 0}
 }
 @media(max-width:340px){.td-recruiter-grid.td-accordion-ready .td-skill-toggle{font-size:.66rem;min-height:81px}.td-recruiter-grid .td-skill-icon{width:22px;height:22px}}
+
+/* Compare the archived original and the actual Work section preview video. */
+#exitModal .td-modal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,2vw,1.3rem);align-items:start;width:min(100%,920px);margin:.65rem auto 0}
+#exitModal .td-compare-card{margin:0;min-width:0;text-align:center}
+#exitModal .td-compare-label{font-size:.9rem;font-weight:750;color:#285a70;margin:0 0 .45rem}
+#exitModal .td-compare-label span{display:block;font-size:.68rem;font-weight:550;color:#52778b;margin-top:.12rem}
+#exitModal .td-compare-frame{border:1px solid rgba(77,134,159,.25);border-radius:1.15rem;overflow:hidden;background:linear-gradient(145deg,#f7fcff,#d9eaf3);box-shadow:8px 10px 24px rgba(53,88,106,.14);width:100%;margin:auto}
+#exitModal .td-compare-frame .project-browser__toolbar{height:2rem;min-height:2rem;font-size:.65rem;display:flex;justify-content:space-between;align-items:center;padding:.4rem .65rem}
+#exitModal .td-compare-frame .td-compare-media{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#eaf5f9}
+#exitModal .td-modal-pair[data-device=mobile]{width:min(100%,420px)}
+#exitModal .td-modal-pair[data-device=mobile] .td-compare-frame{width:min(100%,174px);padding:.28rem;border-radius:1.35rem}
+#exitModal .td-modal-pair[data-device=mobile] .td-compare-media{aspect-ratio:390/844;border-radius:0 0 1rem 1rem}
+#exitModal .td-modal-pair[data-device=mobile] .project-browser__toolbar{justify-content:center;padding:.3rem;font-size:.57rem;height:1.75rem;min-height:1.75rem}
+#exitModal .td-modal-pair[data-device=mobile] .project-browser__dots,#exitModal .td-modal-pair[data-device=mobile] .project-browser__external{display:none}
+#exitModal .td-compare-play{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid #b4d3e2;border-radius:999px;background:#f6fcff;color:#276b84;font-size:.73rem;font-weight:680;margin:.5rem auto 0;padding:.4rem .85rem;min-height:36px;cursor:pointer}
+#exitModal .td-compare-play:focus-visible{outline:2px solid #4fb1d9;outline-offset:2px}
+@media(max-width:760px){#exitModal .td-modal-pair{gap:.6rem}#exitModal .td-modal-pair[data-device=desktop]{grid-template-columns:1fr;gap:1.2rem}#exitModal .td-modal-pair[data-device=mobile]{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#exitModal .td-modal-pair[data-device=mobile] .td-compare-frame{width:100%;max-width:148px}#exitModal .td-compare-label{font-size:.8rem}#exitModal .td-compare-label span{font-size:.64rem}}
+#exitModal .td-compare-frame .project-browser__toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:2rem!important;min-height:2rem!important;flex:0 0 2rem;box-sizing:border-box;align-items:center;gap:.25rem}
+#exitModal .td-compare-frame .project-browser__domain{grid-column:2;text-align:center}
+#exitModal .td-compare-frame .project-browser__external{justify-self:end}
+#exitModal .td-modal-pair[data-device=mobile] .project-browser__toolbar{display:flex;justify-content:center;height:1.75rem!important;min-height:1.75rem!important;flex-basis:1.75rem}

@@ -5,7 +5,7 @@
   const visible=new WeakSet();
   function sync(v){
     const s=state.get(v);
-    const allowed=visible.has(v)&&!document.hidden&&!v.closest('[hidden], [data-device-shot][aria-hidden="true"], .modal[aria-hidden="true"], .hidden, .td-preview-manually-paused');
+    const allowed=visible.has(v)&&!document.hidden&&!document.querySelector('#exitModal[aria-hidden="false"]')&&!v.closest('[hidden], [data-device-shot][aria-hidden="true"], .modal[aria-hidden="true"], .hidden, .td-preview-manually-paused');
     if(!allowed){s.internal=true;v.pause();s.internal=false;return;}
     if(reduced.matches||s.userPaused)return;
     if(!v.src){v.src=v.dataset.src;v.muted=true;}

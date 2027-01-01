@@ -133,9 +133,9 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/main.css?v=hero-ai-1">
-  <link rel="stylesheet" href="/assets/swerbz-case-summary.css?v=10">
-  <script defer src="/assets/viewport-video.js?v=5"></script>
-  <script defer src="/assets/modal-screen-gallery.js?v=3"></script>
+  <link rel="stylesheet" href="/assets/swerbz-case-summary.css?v=11">
+  <script defer src="/assets/viewport-video.js?v=6"></script>
+  <script defer src="/assets/modal-screen-gallery.js?v=4"></script>
 
   <!-- Google Tag Manager -->
   <script>
@@ -849,18 +849,25 @@
       <button type="button" class="device-toggle__button is-selected" data-modal-device="desktop" aria-pressed="true"><i data-lucide="monitor" aria-hidden="true"></i><span>Desktop</span></button>
       <button type="button" class="device-toggle__button" data-modal-device="mobile" aria-pressed="false"><i data-lucide="smartphone" aria-hidden="true"></i><span>Mobile</span></button>
     </div>
-    <div class="td-modal-screenshot-stage" tabindex="0" role="region" aria-label="Before and after comparison. Swipe or use left and right arrow keys.">
-      <button type="button" class="td-modal-screen-arrow td-modal-screen-prev" data-modal-screen-dir="-1" aria-label="Previous screenshot">‹</button>
-      <figure class="td-modal-screen-browser" data-modal-screen-frame data-device="desktop"><a class="td-modal-screen-live" href="https://swerbzshotz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the live SwerbzShotz website in a new tab">
-        <div class="project-browser__toolbar" aria-hidden="true"><span class="project-browser__dots"><i></i><i></i><i></i></span><span class="project-browser__domain">swerbzshotz.com</span><i data-lucide="external-link" class="project-browser__external"></i></div>
-        <img class="td-modal-screen-img" src="/img/swerbz-shot-desktop-home.webp" alt="Redesigned SwerbzShotz homepage" width="1200" height="750" decoding="async">
-      </a></figure>
-      <button type="button" class="td-modal-screen-arrow td-modal-screen-next" data-modal-screen-dir="1" aria-label="Next screenshot">›</button>
+    <div class="td-modal-pair" data-modal-pair data-device="desktop" role="region" aria-label="Side-by-side original website and redesigned website video">
+      <figure class="td-compare-card">
+        <figcaption class="td-compare-label">Before <span>Original website</span></figcaption>
+        <div class="td-compare-frame">
+          <div class="project-browser__toolbar" aria-hidden="true"><span class="project-browser__dots"><i></i><i></i><i></i></span><span class="project-browser__domain">swerbzshotz.com</span></div>
+          <img class="td-compare-media" data-compare-before src="/img/swerbz-shot-desktop-before.webp" alt="Original SwerbzShotz desktop homepage" width="1200" height="750" decoding="async">
+        </div>
+      </figure>
+      <figure class="td-compare-card">
+        <figcaption class="td-compare-label">After <span>Redesigned website</span></figcaption>
+        <div class="td-compare-frame">
+          <a class="td-modal-screen-live" href="https://swerbzshotz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the live SwerbzShotz website in a new tab">
+            <div class="project-browser__toolbar" aria-hidden="true"><span class="project-browser__dots"><i></i><i></i><i></i></span><span class="project-browser__domain">swerbzshotz.com</span><i data-lucide="external-link" class="project-browser__external"></i></div>
+            <video class="td-compare-media td-modal-comparison-video" data-compare-video muted playsinline loop preload="none" poster="/img/swerbz-shot-desktop-home.webp" aria-label="Silent recording of the redesigned website"></video>
+          </a>
+        </div>
+        <button type="button" class="td-compare-play" data-compare-play aria-label="Play or pause website preview">Play preview</button>
+      </figure>
     </div>
-    <div class="td-modal-screen-dots" role="group" aria-label="Website comparison">
-      <button data-modal-screen="0" aria-pressed="false" type="button">Before</button><button data-modal-screen="1" aria-pressed="true" type="button">After</button>
-    </div>
-    <p data-modal-screen-caption class="td-modal-screen-caption" aria-live="polite">2 / 2 · Redesigned website</p>
   </div>
 
 </div>
