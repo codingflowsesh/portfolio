@@ -1,18 +1,20 @@
-#td-privacy-widget{--td-ink:#102b55;--td-accent:#387db5;--td-surface:#f4faff;position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:49;font:14px/1.4 system-ui,sans-serif;color:var(--td-ink)}
+#td-privacy-widget{--td-ink:#102b55;--td-accent:#387db5;--td-surface:#f7fbff;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));z-index:1001;font:13px/1.3 system-ui,sans-serif;color:var(--td-ink);pointer-events:none}
 #td-privacy-widget[data-brand=tomdigital]{--td-ink:#17242c;--td-accent:#3d7f95;--td-surface:#f4f9fb}
+#td-privacy-widget[data-brand=swerbzshotz]{bottom:auto;top:max(10px,env(safe-area-inset-top))}
 #td-privacy-widget *,#td-privacy-widget *:before,#td-privacy-widget *:after{box-sizing:border-box}
-#td-privacy-widget button{font:600 13px/1.2 system-ui,sans-serif;margin:0;cursor:pointer;border:1px solid #9fbacb;border-radius:10px;padding:10px 13px;color:var(--td-ink);background:white;min-height:44px}
-#td-privacy-widget button:focus-visible,#td-privacy-widget a:focus-visible{outline:3px solid var(--td-accent);outline-offset:3px}
-#td-privacy-widget .td-privacy-toggle{border-radius:999px;background:var(--td-surface);box-shadow:0 3px 12px #102b551c;font-size:12px;min-height:36px;padding:8px 12px}
-#td-privacy-widget .td-privacy-panel{position:absolute;bottom:calc(100% + 9px);left:0;width:min(345px,calc(100vw - 24px));background:var(--td-surface);border:1px solid #b0c8db;border-radius:16px;padding:15px;box-shadow:0 12px 34px #102b5537}
-#td-privacy-widget .td-privacy-panel[hidden]{display:none}
-#td-privacy-widget h2{font:700 17px/1.2 system-ui,sans-serif;margin:0 0 7px;color:var(--td-ink);letter-spacing:0}
-#td-privacy-widget p{font:13px/1.45 system-ui,sans-serif;margin:0;color:#42586b;text-align:left}
-#td-privacy-widget a{text-decoration:underline;color:#245f8a;font-weight:600}
-#td-privacy-widget .td-privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#td-privacy-widget .td-privacy-actions button{white-space:normal;min-width:0;background:#fff;border-color:#9fbacb;color:var(--td-ink)}
-#td-privacy-widget .td-privacy-actions button:hover{background:#e5f3ff}
-#td-privacy-widget .td-privacy-actions button:disabled{opacity:.5;cursor:not-allowed}
-#td-privacy-widget .td-privacy-status:not(:empty){margin-top:8px;font-size:12px}
-body:has(.overlay) #td-privacy-widget,body:has(.lightbox) #td-privacy-widget,body.mobile-menu-open #td-privacy-widget{display:none}
-@media(max-width:700px){#td-privacy-widget{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}#td-privacy-widget .td-privacy-toggle{font-size:11px;min-height:38px}}
+#td-privacy-widget .td-privacy-panel{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--td-surface);border:1px solid #b5d1df;border-radius:12px;padding:9px 10px 9px 13px;box-shadow:0 5px 20px #102b5520;pointer-events:auto}
+#td-privacy-widget .td-privacy-panel[hidden]{display:none!important}
+#td-privacy-widget .td-privacy-copy{display:flex;flex-direction:column;min-width:0;gap:2px}
+#td-privacy-widget .td-privacy-copy strong{font-size:13px;line-height:1.15;color:var(--td-ink)}
+#td-privacy-widget .td-privacy-copy span{font-size:11.5px;line-height:1.35;color:#42586b}
+#td-privacy-widget a{text-decoration:underline;color:#245f8a;font-weight:650}
+#td-privacy-widget .td-privacy-actions{display:flex;flex-shrink:0;gap:6px}
+#td-privacy-widget button{font:650 12px/1.15 system-ui,sans-serif;cursor:pointer;border:1px solid #a9c4d0;border-radius:8px;padding:8px 11px;color:var(--td-ink);background:white;min-height:44px;white-space:nowrap}
+#td-privacy-widget button[data-pref=granted]{background:#e0eff6;border-color:#a9c4d0}
+#td-privacy-widget button:disabled{opacity:.55;cursor:not-allowed}
+#td-privacy-widget button:focus-visible,#td-privacy-widget a:focus-visible,.td-privacy-footer-link:focus-visible{outline:3px solid #337ba4;outline-offset:3px}
+.td-privacy-footer-row{text-align:center;padding:.3rem .75rem .8rem}
+.td-privacy-footer-link{appearance:none;background:none;border:0;padding:7px 4px;font:600 12px/1.35 system-ui,sans-serif;text-decoration:underline;color:#426b83;cursor:pointer;min-height:32px}
+.menu-panel .td-privacy-footer-link{min-height:44px;display:block;width:100%;text-align:center;margin-top:6px}
+body:has(.overlay) #td-privacy-widget,body:has(.lightbox) #td-privacy-widget{display:none}
+@media(max-width:470px){#td-privacy-widget .td-privacy-panel{padding:8px;gap:6px}#td-privacy-widget button{padding:7px 8px;font-size:11px}#td-privacy-widget .td-privacy-copy span{font-size:11px}#td-privacy-widget[data-brand=swerbzshotz]{top:max(7px,env(safe-area-inset-top))}}

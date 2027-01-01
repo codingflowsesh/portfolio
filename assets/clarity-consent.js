@@ -43,20 +43,44 @@
   function mount() {
     const widget=document.createElement('aside');
     widget.id='td-privacy-widget';widget.dataset.brand=brand;widget.setAttribute('aria-label','Website analytics privacy');
-    widget.innerHTML='<button type="button" class="td-privacy-toggle" aria-expanded="false" aria-controls="td-privacy-panel">Privacy choices</button><section id="td-privacy-panel" class="td-privacy-panel" hidden><h2 id="td-privacy-title">Help improve this site?</h2><p>With your permission, Microsoft Clarity uses clicks, scrolls, heatmaps and masked session recordings to understand how the site works. Advertising storage stays off. <a href="/privacy/">Privacy notice</a>.</p><div class="td-privacy-actions"><button type="button" data-pref="denied">No thanks</button><button type="button" data-pref="granted">Allow analytics</button></div><p class="td-privacy-status" role="status"></p></section>';
+    widget.innerHTML='<section id="td-privacy-panel" class="td-privacy-panel" hidden aria-label="Choose analytics preferences"><div class="td-privacy-copy"><strong>Optional analytics</strong><span>Allow masked Clarity recordings and heatmaps? <a href="/privacy/">Privacy notice</a></span><span class="td-privacy-status" role="status"></span></div><div class="td-privacy-actions"><button type="button" data-pref="denied">No thanks</button><button type="button" data-pref="granted">Allow</button></div></section>';
     document.body.appendChild(widget);
-    const toggle=widget.querySelector('.td-privacy-toggle'),panel=widget.querySelector('.td-privacy-panel'),status=widget.querySelector('.td-privacy-status'),allow=widget.querySelector('[data-pref="granted"]');
-    function show(open) {
-      panel.hidden=!open; toggle.setAttribute('aria-expanded',String(open));
-      status.textContent=globalOptOut?'Your browser’s Global Privacy Control is on. Clarity is off.':choice==='granted'?'Clarity analytics is allowed.':choice==='denied'?'Clarity analytics is off.':'';
+    const panel=widget.querySelector('.td-privacy-panel'),status=widget.querySelector('.td-privacy-status'),allow=widget.querySelector('[data-pref="granted"]');
+    let invoker=null;
+    function show(open, trigger=null) {
+      if(trigger)invoker=trigger;
+      panel.hidden=!open;
+      document.querySelectorAll('[data-td-privacy-open]').forEach(t=>t.setAttribute('aria-expanded',String(open)));
+      status.textContent=globalOptOut?'Global Privacy Control is on. Clarity is off.':choice==='granted'?'Analytics allowed.':choice==='denied'?'Analytics off.':'';
       allow.disabled=globalOptOut;
     }
-    toggle.addEventListener('click',()=>show(panel.hidden));
-    widget.addEventListener('keydown', e=>{if(e.key==='Escape'&&!panel.hidden){show(false);toggle.focus();}});
+    function addLink(target){
+      if(!target || target.querySelector('[data-td-privacy-open]'))return;
+      const b=document.createElement('button');b.type='button';b.className='td-privacy-footer-link';
+      b.dataset.tdPrivacyOpen='';b.textContent='Privacy choices';b.setAttribute('aria-controls','td-privacy-panel');b.setAttribute('aria-expanded',String(!panel.hidden));
+      b.addEventListener('click',()=>{show(true,b);panel.querySelector('[data-pref="denied"]').focus({preventScroll:true});});
+      target.appendChild(b);
+    }
+    function syncLinks(){
+      if(brand==='swerbzshotz'){
+        addLink(document.querySelector('.about-copy .contacts'));
+        addLink(document.querySelector('.faq-grid .page-note'));
+        addLink(document.querySelector('.menu-panel'));
+        if(noTrack)addLink(document.querySelector('main')||document.body);
+      }else{
+        let foot=document.querySelector('footer');
+        if(!foot){foot=document.querySelector('.td-privacy-footnote');if(!foot){foot=document.createElement('div');foot.className='td-privacy-footnote';document.body.appendChild(foot)}}
+        let row=foot.querySelector('.td-privacy-footer-row');if(!row){row=document.createElement('div');row.className='td-privacy-footer-row';foot.appendChild(row)}
+        addLink(row);
+      }
+    }
+    syncLinks();
+    if(brand==='swerbzshotz'){const app=document.getElementById('app');if(app)new MutationObserver(syncLinks).observe(app,{childList:true});}
+    widget.addEventListener('keydown', e=>{if(e.key==='Escape'&&!panel.hidden){show(false);invoker?.focus({preventScroll:true});}});
     for(const button of widget.querySelectorAll('[data-pref]')) button.addEventListener('click',()=>{
       const next=button.dataset.pref;
       if(next==='granted'&&globalOptOut)return;
-      const prior=choice;persist(next);show(false);toggle.focus({preventScroll:true});
+      const prior=choice;persist(next);show(false);invoker?.focus({preventScroll:true});
       if(next==='granted')queueStart(); else if(prior==='granted'||inserted)stop();
     });
     window.addEventListener('storage',e=>{
@@ -64,6 +88,7 @@
       const next=['granted','denied'].includes(e.newValue)?e.newValue:null;
       choice=globalOptOut?'denied':next;
       if(choice==='granted')queueStart();else if(inserted)stop();
+      if(choice)show(false);
     });
     if(choice===null&&!noTrack)show(true);else show(false);
     if(choice==='granted')queueStart();
