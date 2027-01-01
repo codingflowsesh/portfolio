@@ -23,11 +23,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SwerbzShotz Case Study | Tom Digital</title>
   <link rel="canonical" href="https://tomdigital.dev/case-study/swerbzshotz/">
-  <meta name="description" content="A look at the responsive portfolio and booking experience created for SwerbzShotz photography.">
+  <meta name="description" content="A case study of the SwerbzShotz photography redesign: responsive galleries, performance optimization, accessible interactions, and a streamlined booking inquiry.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../project.css">
+  <style>
+    .case-hero .case-browser__window{height:auto}
+    .case-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,28%);gap:1.25rem;align-items:center;padding-bottom:3rem}
+    .case-gallery__copy{grid-column:1/-1}.case-gallery__copy h2,.case-results>h2{margin:0;font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:-.025em}
+    .case-gallery__copy p,.case-results>p{margin:.4rem 0 1rem;color:var(--muted)}
+    .case-gallery figure{margin:0}.case-gallery img{display:block;width:100%;height:auto;border-radius:1rem;border:1px solid var(--line);box-shadow:0 16px 36px rgba(45,83,98,.14)}
+    .case-gallery figcaption{font-size:.85rem;color:var(--muted);margin-top:.8rem;text-align:center}
+    .case-results{padding-bottom:4rem}.case-results__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .case-results__grid strong{display:block;color:var(--blue-strong);font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.2;margin-bottom:.8rem}.case-results__note{font-size:.8rem}
+    @media(max-width:760px){.case-gallery{grid-template-columns:1fr}.case-gallery__mobile{max-width:280px;justify-self:center}.case-results__grid{grid-template-columns:1fr}.case-sections{padding-bottom:3rem}}
+  </style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -43,18 +54,33 @@
     <section class="case-hero">
       <div>
         <h1>SwerbzShotz</h1>
-        <p class="case-intro">A photography portfolio that helps Los Angeles clients explore the work, understand session options, and move into a guided booking flow.</p>
+        <p class="case-intro">A photography-first redesign for a Los Angeles photographer, launched December 2026. The experience highlights 113 photographs across five curated collections and connects visitors to a simple booking inquiry.</p>
         <div class="case-actions"><a class="case-button" href="https://swerbzshotz.com/" target="_blank" rel="noopener noreferrer">Visit live website ↗</a></div>
       </div>
       <figure class="case-browser">
         <div class="case-browser__bar"><span class="case-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>swerbzshotz.com</span><span></span></div>
-        <div class="case-browser__window"><img src="../../img/swerbzshotz-full.webp" width="1440" height="6564" alt="Full-page view of the SwerbzShotz photography website"></div>
+        <div class="case-browser__window"><img src="../../img/swerbzshotz-redesign-hero.webp" width="1440" height="900" alt="The redesigned SwerbzShotz homepage with a cinematic sports photograph"></div>
       </figure>
     </section>
     <section class="case-sections" aria-label="Project details">
       <article class="case-section"><h2>The goal</h2><p>Create a stronger online presence that puts the photography first and gives prospective clients a clear path from discovery to inquiry.</p></article>
-      <article class="case-section"><h2>The experience</h2><p>Responsive galleries, service packages, and a step-by-step booking flow make the site easy to explore on desktop and mobile.</p></article>
-      <article class="case-section"><h2>The work</h2><p>Website design, frontend development, content organization, analytics setup, deployment, and revisions based on client feedback.</p></article>
+      <article class="case-section"><h2>The experience</h2><p>A device-specific cinematic slideshow, one-screen mobile Bento gallery, interactive Cover Flow with reflections, full-photo viewer, and short booking inquiry keep the photography front and center.</p></article>
+      <article class="case-section"><h2>The work</h2><p>Website redesign, responsive front-end development, custom SVG and CSS motion, photo framing and optimization, technical SEO, GA4/GTM integration, deployment, and regression testing.</p></article>
+    </section>
+    <section class="case-gallery" aria-label="Responsive gallery design">
+      <div class="case-gallery__copy"><h2>Built for discovery</h2><p>Five curated collections, original photography presented in appropriately sized frames, and a consistent experience from collection to full-photo viewing.</p></div>
+      <figure class="case-gallery__desktop"><img src="../../img/swerbzshotz-redesign-cover.webp" width="1440" height="900" alt="Desktop Sports collection with interactive Cover Flow and its all-photos grid" loading="lazy" decoding="async"><figcaption>Desktop Cover Flow</figcaption></figure>
+      <figure class="case-gallery__mobile"><img src="../../img/swerbzshotz-redesign-gallery-mobile.webp" width="390" height="844" alt="The mobile gallery with five collections fitting in one screen and the booking button below" loading="lazy" decoding="async"><figcaption>Mobile Bento Gallery</figcaption></figure>
+    </section>
+    <section aria-label="Measured results" class="case-results">
+      <h2>Measured results</h2>
+      <p>Homepage Lighthouse lab audit performed on the live redesign, December 31, 2026.</p>
+      <div class="case-results__grid">
+        <article class="case-section"><strong>95 / 92</strong><h2>Performance</h2><p>Desktop / mobile homepage scores</p></article>
+        <article class="case-section"><strong>100 / 100 / 100</strong><h2>Quality checks</h2><p>Accessibility, best practices and SEO on both homepage tests</p></article>
+        <article class="case-section"><strong>0</strong><h2>Layout shift</h2><p>Measured cumulative layout shift in both homepage lab tests</p></article>
+      </div>
+      <p class="case-results__note">Automated lab results vary by device and network; they do not establish real-world traffic, bookings, or search ranking improvements.</p>
     </section>
   </main>
   <footer class="case-footer"><span>Tom Digital</span><span>Website development · CMS · Analytics · Automation</span></footer>
